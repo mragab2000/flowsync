@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #eaeef5;
+  --ink: #14203a;
+  --muted: #56637c;
+  --line: #dce2ec;
+  --line-strong: #8391aa;
+  --signal: #ffc72c;
+  --signal-hover: #f7b900;
+  --link: #1f56d8;
+  --danger: #c93320;
+  --danger-soft: #fdebe8;
+  --l1: #2563eb;
+  --l2: #e5533d;
+  --l3: #0e9f6e;
+  --l4: #9b51e0;
+  --l5: #c98500;
+  --l6: #d6408f;
+  --ok: #0b7a55;
+  --warn: #935f00;
+  --shadow: 0 1px 2px rgb(20 32 58 / 0.05), 0 12px 32px -12px rgb(20 32 58 / 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0d1424;
+  --surface: #151d30;
+  --raised: #1d2740;
+  --sunken: #0a101d;
+  --ink: #edf1f9;
+  --muted: #9dabc6;
+  --line: #28334d;
+  --line-strong: #667593;
+  --link: #8ab0ff;
+  --danger: #ff8a78;
+  --danger-soft: #3a1f22;
+  --l1: #4c86f5;
+  --l2: #e8634d;
+  --l3: #1ea672;
+  --l4: #a56be8;
+  --l5: #c98a12;
+  --l6: #dd5a9d;
+  --ok: #4fd19f;
+  --warn: #f0b545;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --shadow-panel: var(--shadow);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2.5px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--signal); color: #14203a; }
+  input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; }
+}
+
+@layer components {
+  .display { font-weight: 760; letter-spacing: -0.042em; line-height: 0.98; }
+  .heading { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .field { width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 14px; }
+  .field::placeholder { color: var(--muted); opacity: 1; }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
+
+/* Dialogs and drawers use the native dialog element: focus, Escape and inert background come with it. */
+@layer base { dialog { color: var(--ink); max-width: none; max-height: none; overscroll-behavior: contain; } }
+dialog::backdrop { background: rgb(9 15 29 / 0.5); opacity: 0; transition: opacity 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+.dlg { opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity 0.18s, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+.dlg[open] { opacity: 1; transform: none; }
+@starting-style { .dlg[open] { opacity: 0; transform: translateY(14px) scale(0.985); } }
+.drawer { transform: translateX(40px); opacity: 0; transition: opacity 0.18s, transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.26s allow-discrete, display 0.26s allow-discrete; }
+.drawer[open] { transform: none; opacity: 1; }
+@starting-style { .drawer[open] { transform: translateX(40px); opacity: 0; } }
+.nav-drawer { transform: translateX(-40px); opacity: 0; transition: opacity 0.18s, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.24s allow-discrete, display 0.24s allow-discrete; }
+.nav-drawer[open] { transform: none; opacity: 1; }
+@starting-style { .nav-drawer[open] { transform: translateX(-40px); opacity: 0; } }
+
+[popover] { color: var(--ink); }
+.menu { opacity: 0; transform: translateY(-4px); transition: opacity 0.12s, transform 0.14s; }
+.menu:popover-open { opacity: 1; transform: none; }
+@starting-style { .menu:popover-open { opacity: 0; transform: translateY(-4px); } }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--sunken) 25%, var(--line) 50%, var(--sunken) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 9px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, dialog::backdrop { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
