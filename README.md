@@ -26,7 +26,7 @@ npm run build    # static site in ./out
 
 ## Deploy
 
-On Vercel, import the repository and deploy. No settings or environment variables are needed.
+The site is static, so any host works. On Vercel or Netlify, import the repository and deploy. No settings or environment variables are needed.
 
 Optional variables for other hosts:
 
