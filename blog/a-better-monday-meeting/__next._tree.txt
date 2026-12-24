@@ -1,0 +1,7 @@
+:HL["/flowsync/_next/static/chunks/0daphv8hjc2mh.css","style"]
+:HC["/",""]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"a-better-monday-meeting","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"blog","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
+0:{"b":"3O0DYvElMDRE-2c_1ZIPo","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

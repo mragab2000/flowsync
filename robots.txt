@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /app/
+
+Sitemap: https://mragab2000.github.io/flowsync/sitemap.xml
