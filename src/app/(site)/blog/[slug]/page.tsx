@@ -6,7 +6,6 @@ import { PostCard } from "@/components/site/blog-list";
 import { CoverArt } from "@/components/site/line-art";
 import { ReadProgress } from "@/components/site/read-progress";
 import { POSTS, longDay } from "@/lib/content";
-import { SITE } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -14,7 +13,7 @@ export const generateStaticParams = () => POSTS.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const p = POSTS.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.summary, alternates: { canonical: `/blog/${p.slug}/` }, openGraph: { type: "article", title: p.title, description: p.summary, publishedTime: p.date, images: [`${SITE.base}/og.png`] } } : {};
+  return p ? { title: p.title, description: p.summary, alternates: { canonical: `/blog/${p.slug}/` }, openGraph: { type: "article", title: p.title, description: p.summary, publishedTime: p.date, images: ["/og.png"] } } : {};
 }
 export default async function Article({ params }: P) {
   const { slug } = await params;

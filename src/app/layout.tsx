@@ -5,11 +5,11 @@ import { SITE } from "@/lib/site";
 import { themeScript } from "@/lib/theme-script";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(`${SITE.url}${SITE.base}/`),
   title: { default: "FlowSync | Every project on one map", template: "%s | FlowSync" },
   description: SITE.description,
   applicationName: "FlowSync",
-  openGraph: { type: "website", siteName: "FlowSync", title: "FlowSync | Every project on one map", description: SITE.description, images: [{ url: `${SITE.base}/og.png`, width: 1200, height: 630, alt: "FlowSync project lines with stops" }] },
+  openGraph: { type: "website", siteName: "FlowSync", title: "FlowSync | Every project on one map", description: SITE.description, images: [{ url: "/og.png", width: 1200, height: 630, alt: "FlowSync project lines with stops" }] },
   twitter: { card: "summary_large_image" },
   icons: { icon: `${SITE.base}/icon.svg` },
 };

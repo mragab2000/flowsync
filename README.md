@@ -35,6 +35,12 @@ Optional variables for other hosts:
 | `NEXT_PUBLIC_SITE_URL` | Full address of the site, used in the sitemap and share images |
 | `NEXT_PUBLIC_BASE_PATH` | Sub-path, for example `/flowsync` on GitHub Pages |
 
+The live site on GitHub Pages is the built version on the `gh-pages` branch, made with:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/flowsync NEXT_PUBLIC_SITE_URL=https://mragab2000.github.io npm run build
+```
+
 ## Structure
 
 ```
